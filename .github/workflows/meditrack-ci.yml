@@ -1,0 +1,34 @@
+name: MediTrack CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: List project files
+        run: ls -la
+
+      - name: Check that README.md and app.py exist
+        run: |
+          if [ ! -f "README.md" ]; then
+            echo "Error: README.md is missing!"
+            exit 1
+          fi
+          if [ ! -f "app.py" ]; then
+            echo "Error: app.py is missing!"
+            exit 1
+          fi
+
+      - name: Print build status
+        run: echo "MediTrack build passed"
